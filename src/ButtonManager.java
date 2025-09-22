@@ -37,22 +37,22 @@ public class ButtonManager extends JPanel implements ActionListener {
     public void diceAnimation() {
         Random rand = new Random();
         Variables variables = Variables.getInstance();
-        variables.setDice(rand.nextInt(5), rand.nextInt(5), rand.nextInt(5));
+        variables.setDice(rand.nextInt(6), rand.nextInt(6), rand.nextInt(6));
     }
 
     public void winEvaluator() {
         Variables variables = Variables.getInstance();
-        int num = variables.getDice1()+variables.getDice2()+variables.getDice3();
-        if( (num >=2) && (num <=8 ) ) {
+        int num = variables.getDice1()+variables.getDice2()+variables.getDice3()+3;
+        if( (num >=3) && (num <=9 ) ) {
             variables.setMoney(variables.getMoney()-50);
-        }else if( (num >=9) && (num <=13 ) ) {
+        }else if( (num >=10) && (num <=14 ) ) {
+            variables.setMoney(variables.getMoney());
+        }else if( (num >=15) && (num <=16 ) ) {
             variables.setMoney(variables.getMoney()+50);
-        }else if( (num >=14) && (num <=15 ) ) {
-            variables.setMoney(variables.getMoney()+100);
-        }else if( num == 16 ) {
-            variables.setMoney(variables.getMoney()+500);
-        }else if( num >= 17 ) {
-            variables.setMoney(variables.getMoney()+(25*50));
+        }else if( num == 17 ) {
+            variables.setMoney(variables.getMoney()+450);
+        }else if( num >= 18 ) {
+            variables.setMoney(variables.getMoney()+(24*50));
         }
     }
 

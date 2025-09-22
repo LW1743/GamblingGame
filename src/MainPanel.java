@@ -6,10 +6,11 @@ import java.awt.event.ComponentListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 
+
 public class MainPanel extends JPanel implements Runnable, ComponentListener {
 
     Thread mainThread;
-    BufferedImage background, dices;
+    BufferedImage dices;
     BufferedImage[][] dice = new BufferedImage[15][6];
     static MainPanel mainPanel;
 
@@ -64,9 +65,7 @@ public class MainPanel extends JPanel implements Runnable, ComponentListener {
 
     public void loadImages() {
         try{
-            background = ImageIO.read(new File("assets/BackgroundTexture.png"));
             dices = ImageIO.read(new File("assets/dice.png"));
-
         }catch(Exception e){
             System.out.println("Error loading background image");
         }
